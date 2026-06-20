@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mawesi Makengo Eliezer — Communicateur Visuel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+
+  <style>
+    /* ===========================
+       VARIABLES & RESET
+    =========================== */
+    :root {
+      --or:        #C9A84C;
+      --or-clair:  #E8C97A;
+      --noir:      #0A0A0A;
+      --gris-fonce:#1A1A1A;
+      --gris-moyen:#2A2A2A;
+      --gris-clair:#888888;
+      --blanc:     #FFFFFF;
+      --texte:     #CCCCCC;
+      --transition: 0.4s ease;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--noir);
+      color: var(--texte);
+      overflow-x: hidden;
+    }
+
+    /* ===========================
+       SCROLLBAR
+    =========================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--gris-fonce); }
+    ::-webkit-scrollbar-thumb { background: var(--or); border-radius: 3px; }
+
+    /* ===========================
+       NAVBAR
+    =========================== */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 60px;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      transition: var(--transition);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--or);
+      text-decoration: none;
+      letter-spacing: 1px;
+    }
+
+    .nav-logo span {
+      color: var(--blanc);
+      font-weight: 300;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 35px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--texte);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 4px;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--or);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--or); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Burger menu */
+    .burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .burger span {
+      width: 25px; height: 2px;
+      background: var(--or);
+      transition: var(--transition);
+    }
+
+    /* ===========================
+       HERO SECTION
+    =========================== */
+    #accueil {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      /* ====================================================
+         REMPLACEZ L'URL PAR VOTRE PHOTO PRINCIPALE ICI
+         Exemple: background-image: url('images/hero.jpg');
+      ==================================================== */
+      background-image: url('https://via.placeholder.com/1920x1080/1A1A1A/C9A84C?text=Votre+Photo+Principale+Ici');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.35);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(10,10,10,0.85) 0%,
+        rgba(201,168,76,0.08) 50%,
+        rgba(10,10,10,0.85) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 30px;
+      animation: fadeInUp 1.2s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,168,76,0.15);
+      border: 1px solid rgba(201,168,76,0.4);
+      color: var(--or);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 8px 20px;
+      border-radius: 50px;
+      margin-bottom: 30px;
+    }
+
+    .hero-titre {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      color: var(--blanc);
+      line-height: 1.1;
+      margin-bottom: 15px;
+    }
+
+    .hero-titre .gold { color: var(--or); }
+
+    .hero-sous-titre {
+      font-size: clamp(0.9rem, 2vw, 1.15rem);
+      color: var(--gris-clair);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      font-weight: 300;
+      margin-bottom: 20px;
+    }
+
+    .hero-divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, var(--or), var(--or-clair));
+      margin: 0 auto 25px;
+    }
+
+    .hero-description {
+      font-size: 1rem;
+      line-height: 1.8;
+      color: var(--texte);
+      max-width: 600px;
+      margin: 0 auto 45px;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-or {
+      background: linear-gradient(135deg, var(--or), var(--or-clair));
+      color: var(--noir);
+      padding: 14px 35px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: var(--transition);
+      box-shadow: 0 5px 20px rgba(201,168,76,0.3);
+    }
+
+    .btn-or:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(201,168,76,0.45);
+    }
+
+    .btn-outline {
+      border: 2px solid var(--or);
+      color: var(--or);
+      padding: 14px 35px;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: var(--transition);
+    }
+
+    .btn-outline:hover {
+      background: var(--or);
+      color: var(--noir);
+      transform: translateY(-3px);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 35px; left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--gris-clair);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    /* ===========================
+       STATS BAR
+    =========================== */
+    .stats-bar {
+      background: var(--gris-fonce);
+      border-top: 1px solid rgba(201,168,76,0.2);
+      border-bottom: 1px solid rgba(201,168,76,0.2);
+      padding: 35px 60px;
+      display: flex;
+      justify-content: center;
+      gap: 80px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-nb {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--or);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--gris-clair);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 6px;
+    }
+
+    /* ===========================
+       SECTION STYLES COMMUNS
+    =========================== */
+    section { padding: 100px 60px; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      color: var(--or);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-titre {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--blanc);
+      margin-bottom: 15px;
+    }
+
+    .section-titre .gold { color: var(--or); }
+
+    .section-ligne {
+      width: 50px; height: 2px;
+      background: linear-gradient(90deg, var(--or), var(--or-clair));
+      margin: 0 auto 20px;
+    }
+
+    .section-desc {
+      max-width: 550px;
+      margin: 0 auto;
+      color: var(--gris-clair);
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    /* ===========================
+       À PROPOS
+    =========================== */
+    #apropos { background: var(--gris-fonce); }
+
+    .apropos-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .apropos-photo-wrap {
+      position: relative;
+    }
+
+    .apropos-photo {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      /* ====================================================
+         REMPLACEZ PAR VOTRE PHOTO DE PROFIL
+         src="images/profil.jpg"
+      ==================================================== */
+    }
+
+    .apropos-cadre {
+      position: absolute;
+      top: -15px; right: -15px;
+      width: 100%; height: 100%;
+      border: 2px solid var(--or);
+      border-radius: 4px;
+      z-index: -1;
+    }
+
+    .apropos-badge {
+      position: absolute;
+      bottom: 25px; right: -25px;
+      background: linear-gradient(135deg, var(--or), var(--or-clair));
+      color: var(--noir);
+      padding: 18px 22px;
+      border-radius: 4px;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 10px 30px rgba(201,168,76,0.3);
+    }
+
+    .apropos-badge .nb {
+      font-size: 2rem;
+      font-family: 'Playfair Display', serif;
+      display: block;
+      line-height: 1;
+    }
+
+    .apropos-badge .txt {
+      font-size: 0.65rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .apropos-texte h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--blanc);
+      margin-bottom: 8px;
+    }
+
+    .apropos-texte .role {
+      color: var(--or);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 600;
+      margin-bottom: 25px;
+    }
+
+    .apropos-texte p {
+      color: var(--texte);
+      line-height: 1.9;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+    }
+
+    .competences {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .comp-item { }
+
+    .comp-top {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 7px;
+    }
+
+    .comp-nom {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blanc);
+      letter-spacing: 1px;
+    }
+
+    .comp-pct {
+      font-size: 0.8rem;
+      color: var(--or);
+      font-weight: 700;
+    }
+
+    .comp-bar {
+      height: 4px;
+      background: var(--gris-moyen);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .comp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--or), var(--or-clair));
+      border-radius: 2px;
+      transition: width 1.5s ease;
+    }
+
+    /* ===========================
+       ONGLETS PORTFOLIO
+    =========================== */
+    #portfolio { background: var(--noir); }
+
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 50px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: 2px solid var(--gris-moyen);
+      color: var(--gris-clair);
+      padding: 11px 28px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn:hover,
+    .tab-btn.actif {
+      background: var(--or);
+      border-color: var(--or);
+      color: var(--noir);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.actif { display: block; }
+
+    /* ===========================
+       GRILLE PHOTOS
+    =========================== */
+    .grille-photo {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .photo-item {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 2/3;
+      cursor: pointer;
+      background: var(--gris-moyen);
+    }
+
+    .photo-item.tall {
+      grid-row: span 2;
+      aspect-ratio: auto;
+    }
+
+    .photo-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .photo-item:hover img { transform: scale(1.07); }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,10,10,0.85) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 20px;
+    }
+
+    .photo-item:hover .photo-overlay { opacity: 1; }
+
+    .photo-info h4 {
+      color: var(--blanc);
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .photo-info span {
+      color: var(--or);
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .photo-icon {
+      position: absolute;
+      top: 15px; right: 15px;
+      width: 40px; height: 40px;
+      background: rgba(201,168,76,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--noir);
+      font-size: 0.9rem;
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .photo-item:hover .photo-icon { opacity: 1; }
+
+    /* ===========================
+       GRILLE DRONE / VIDÉO
+    =========================== */
+    .grille-drone {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .drone-item {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--gris-moyen);
+    }
+
+    .drone-video {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      /* Placeholder vidéo — remplacez par votre vidéo */
+    }
+
+    /* Placeholder pour vidéo drone */
+    .drone-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--gris-moyen), var(--gris-fonce));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      color: var(--gris-clair);
+      cursor: pointer;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .drone-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      /* ====================================================
+         REMPLACEZ PAR UNE MINIATURE DE VOTRE VIDÉO DRONE
+         background-image: url('images/drone-thumb-1.jpg');
+      ==================================================== */
+      background-image: url('https://via.placeholder.com/800x450/2A2A2A/C9A84C?text=Vidéo+Drone+Ici');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.5);
+    }
+
+    .drone-placeholder:hover::before { filter: brightness(0.35); }
+
+    .drone-play {
+      position: relative;
+      width: 65px; height: 65px;
+      background: rgba(201,168,76,0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--noir);
+      font-size: 1.4rem;
+      transition: transform var(--transition);
+      z-index: 1;
+    }
+
+    .drone-placeholder:hover .drone-play { transform: scale(1.12); }
+
+    .drone-label {
+      position: relative;
+      z-index: 1;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--blanc);
+      letter-spacing: 1px;
+    }
+
+    .drone-duration {
+      position: absolute;
+      bottom: 12px; right: 12px;
+      background: rgba(10,10,10,0.8);
+      color: var(--or);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 3px;
+      z-index: 1;
+    }
+
+    .drone-info {
+      padding: 18px 20px;
+      background: var(--gris-fonce);
+    }
+
+    .drone-info h4 {
+      color: var(--blanc);
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .drone-info p {
+      color: var(--gris-clair);
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .drone-info p i { color: var(--or); }
+
+    /* ===========================
+       SECTION SERVICES
+    =========================== */
+    #services { background: var(--gris-fonce); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--gris-moyen);
+      border: 1px solid rgba(201,168,76,0.1);
+      border-radius: 8px;
+      padding: 40px 30px;
+      text-align: center;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--or), var(--or-clair));
+      transform: scaleX(0);
+      transition: transform var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+
+    .service-card:hover::before { transform: scaleX(1); }
+
+    .service-icone {
+      width: 70px; height: 70px;
+      background: rgba(201,168,76,0.1);
+      border: 2px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      color: var(--or);
+      margin: 0 auto 25px;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-icone {
+      background: var(--or);
+      color: var(--noir);
+      border-color: var(--or);
+    }
+
+    .service-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--blanc);
+      margin-bottom: 15px;
+    }
+
+    .service-card p {
+      color: var(--gris-clair);
+      font-size: 0.88rem;
+      line-height: 1.8;
+      margin-bottom: 20px;
+    }
+
+    .service-liste {
+      list-style: none;
+      text-align: left;
+    }
+
+    .service-liste li {
+      color: var(--texte);
+      font-size: 0.82rem;
+      padding: 5px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .service-liste li i {
+      color: var(--or);
+      font-size: 0.65rem;
+    }
+
+    /* ===========================
+       TARIFS
+    =========================== */
+    #tarifs { background: var(--noir); }
+
+    .tarifs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .tarif-card {
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 8px;
+      overflow: hidden;
+      transition: var(--transition);
+      background: var(--gris-fonce);
+    }
+
+    .tarif-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+      border-color: var(--or);
+    }
+
+    .tarif-card.populaire {
+      border-color: var(--or);
+      transform: scale(1.03);
+    }
+
+    .tarif-header {
+      background: var(--gris-moyen);
+      padding: 30px;
+      text-align: center;
+      position: relative;
+    }
+
+    .tarif-card.populaire .tarif-header {
+      background: linear-gradient(135deg, var(--or), var(--or-clair));
+    }
+
+    .pop-badge {
+      position: absolute;
+      top: -1px; right: 20px;
+      background: var(--or);
+      color: var(--noir);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 0 0 6px 6px;
+    }
+
+    .tarif-card.populaire .pop-badge {
+      background: var(--noir);
+      color: var(--or);
+    }
+
+    .tarif-nom {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gris-clair);
+      margin-bottom: 15px;
+    }
+
+    .tarif-card.populaire .tarif-nom { color: var(--noir); }
+
+    .tarif-prix {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      color: var(--or);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .tarif-card.populaire .tarif-prix { color: var(--noir); }
+
+    .tarif-prix .devise {
+      font-size: 1.2rem;
+      vertical-align: top;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .tarif-unit {
+      font-size: 0.75rem;
+      color: var(--gris-clair);
+      margin-top: 5px;
+    }
+
+    .tarif-card.populaire .tarif-unit { color: rgba(0,0,0,0.6); }
+
+    .tarif-body {
+      padding: 30px;
+    }
+
+    .tarif-liste {
+      list-style: none;
+      margin-bottom: 30px;
+    }
+
+    .tarif-liste li {
+      padding: 10px 0;
+      font-size: 0.85rem;
+      color: var(--texte);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .tarif-liste li i.fa-check { color: #4CAF50; }
+    .tarif-liste li i.fa-times { color: #ff5555; opacity: 0.5; }
+
+    /* ===========================
+       CONTACT
+    =========================== */
+    #contact {
+      background: var(--gris-fonce);
+      padding: 100px 60px;
+    }
+
+    .contact-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 70px;
+      max-width: 1100px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--blanc);
+      margin-bottom: 20px;
+    }
+
+    .contact-info p {
+      color: var(--texte);
+      line-height: 1.9;
+      margin-bottom: 40px;
+      font-size: 0.95rem;
+    }
+
+    .contact-items {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .c-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .c-icone {
+      width: 48px; height: 48px;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--or);
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .c-texte .label {
+      font-size: 0.7rem;
+      color: var(--gris-clair);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .c-texte .valeur {
+      color: var(--blanc);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    /* Formulaire */
+    .contact-form {
+      background: var(--gris-moyen);
+      border-radius: 8px;
+      padding: 40px;
+      border: 1px solid rgba(201,168,76,0.1);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .form-groupe {
+      margin-bottom: 20px;
+    }
+
+    .form-groupe label {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gris-clair);
+      margin-bottom: 8px;
+    }
+
+    .form-groupe input,
+    .form-groupe select,
+    .form-groupe textarea {
+      width: 100%;
+      background: var(--gris-fonce);
+      border: 1px solid rgba(201,168,76,0.15);
+      color: var(--blanc);
+      padding: 13px 16px;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.88rem;
+      transition: var(--transition);
+      outline: none;
+    }
+
+    .form-groupe input:focus,
+    .form-groupe select:focus,
+    .form-groupe textarea:focus {
+      border-color: var(--or);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.1);
+    }
+
+    .form-groupe select option { background: var(--gris-fonce); }
+
+    .form-groupe textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: linear-gradient(135deg, var(--or), var(--or-clair));
+      color: var(--noir);
+      border: none;
+      padding: 16px;
+      border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(201,168,76,0.35);
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    footer {
+      background: var(--noir);
+      border-top: 1px solid rgba(201,168,76,0.15);
+      padding: 50px 60px 30px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 35px;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--or);
+      text-decoration: none;
+    }
+
+    .footer-logo span { color: var(--blanc); font-weight: 300; }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 44px; height: 44px;
+      border: 1px solid rgba(201,168,76,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gris-clair);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .social-btn:hover {
+      background: var(--or);
+      border-color: var(--or);
+      color: var(--noir);
+      transform: translateY(-3px);
+    }
+
+    .footer-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 25px;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .footer-copy {
+      font-size: 0.8rem;
+      color: var(--gris-clair);
+    }
+
+    .footer-copy span { color: var(--or); }
+
+    .footer-nav {
+      display: flex;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .footer-nav a {
+      color: var(--gris-clair);
+      text-decoration: none;
+      font-size: 0.78rem;
+      letter-spacing: 1px;
+      transition: color var(--transition);
+    }
+
+    .footer-nav a:hover { color: var(--or); }
+
+    /* ===========================
+       ANIMATIONS
+    =========================== */
+    @keyframes fadeInUp {
+      from { opacity:0; transform:translateY(40px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 992px) {
+      nav { padding: 18px 30px; }
+      section { padding: 70px 30px; }
+
+      .nav-links {
+        position: fixed;
+        top: 70px; right: -100%;
+        flex-direction: column;
+        background: rgba(10,10,10,0.97);
+        backdrop-filter: blur(12px);
+        width: 260px;
+        height: calc(100vh - 70px);
+        padding: 40px 30px;
+        gap: 25px;
+        transition: right var(--transition);
+        border-left: 1px solid rgba(201,168,76,0.2);
+      }
+
+      .nav-links.open { right: 0; }
+      .burger { display: flex; }
+
+      .apropos-grid,
+      .contact-wrap { grid-template-columns: 1fr; }
+
+      .services-grid,
+      .tarifs-grid { grid-template-columns: 1fr; }
+
+      .grille-photo { grid-template-columns: repeat(2,1fr); }
+      .photo-item.large { grid-column: span 1; }
+      .photo-item.tall { grid-row: span 1; }
+
+      .grille-drone { grid-template-columns: 1fr; }
+
+      .stats-bar { gap: 40px; padding: 30px; }
+      .tarif-card.populaire { transform: scale(1); }
+      .footer-top { flex-direction: column; text-align: center; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 576px) {
+      .grille-photo { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .tab-btn { padding: 10px 18px; font-size: 0.75rem; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ========================
+       NAVBAR
+  ======================== -->
+  <nav id="navbar">
+    <a href="#accueil" class="nav-logo">Mawesi<span> Makengo Eliezer</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#accueil">Accueil</a></li>
+      <li><a href="#apropos">À Propos</a></li>
+      <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ========================
+       HERO
+  ======================== -->
+  <section id="accueil">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-camera"></i> Communicateur Visuel &nbsp;•&nbsp;
+        <i class="fas fa-drone"></i> Pilote de Drone Certifié
+      </div>
+      <h1 class="hero-titre">
+        <span class="gold">Mawesi</span><br/>Makengo Eliezer
+      </h1>
+      <p class="hero-sous-titre">Vision • Altitude • Impact</p>
+      <div class="hero-divider"></div>
+      <p class="hero-description">
+        Capturer l'instant sous tous les angles, du sol jusqu'au ciel.
+        Photographie professionnelle et prises de vue aériennes
+        pour donner vie à vos projets.
+      </p>
+      <div class="hero-btns">
+        <a href="#portfolio" class="btn-or">
+          <i class="fas fa-images"></i> &nbsp;Voir le Portfolio
+        </a>
+        <a href="#contact" class="btn-outline">
+          <i class="fas fa-paper-plane"></i> &nbsp;Me Contacter
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll">
+      <span>Défiler</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- ========================
+       À PROPOS
+  ======================== -->
+  <section id="apropos">
+    <div class="section-header">
+      <div class="section-tag">— Qui suis-je —</div>
+      <h2 class="section-titre">À Propos de <span class="gold">Moi</span></h2>
+      <div class="section-ligne"></div>
+    </div>
+    <div class="apropos-grid">
+      <div class="apropos-photo-wrap">
+        <!-- ====================================================
+             REMPLACEZ src PAR VOTRE PHOTO DE PROFIL
+             Exemple: src="images/mawesi-profil.jpg"
+        ==================================================== -->
+        <img
+          class="apropos-photo"
+          src="IMG_1674.JPG"
+          alt="Mawesi Makengo Eliezer — Photographe & Droniste"
+        />
+        <div class="apropos-cadre"></div>
+        <div class="apropos-badge">
+        </div>
+      </div>
+      <div class="apropos-texte">
+        <h3>Mawesi Makengo Eliezer</h3>
+        <p class="role">Communicateur Visuel &nbsp;|&nbsp; Droniste Certifié</p>
+        <p>
+          Passionné par l'image sous toutes ses formes, je suis spécialisé dans
+          la photographie professionnelle et les prises de vue aériennes par drone.
+          Mon œil attentif et ma maîtrise technique me permettent de créer des
+          visuels qui racontent des histoires puissantes.
+        </p>
+        <p>
+          Que ce soit pour des portraits corporate, des événements, de
+          l'immobilier ou des productions vidéo aériennes, j'apporte créativité,
+          précision et professionnalisme à chaque mission.
+        </p>
+        <div class="competences">
+          <div class="comp-item">
+            <div class="comp-top">
+              <span class="comp-nom"><i class="fas fa-camera"></i> &nbsp;Photographie</span>
+              <span class="comp-pct">59%</span>
+            </div>
+            <div class="comp-bar"><div class="comp-fill" style="width:95%"></div></div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <span class="comp-nom"><i class="fas fa-helicopter"></i> &nbsp;Pilotage Drone</span>
+              <span class="comp-pct">60%</span>
+            </div>
+            <div class="comp-bar"><div class="comp-fill" style="width:90%"></div></div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <span class="comp-nom"><i class="fas fa-film"></i> &nbsp;Montage Vidéo</span>
+              <span class="comp-pct">55%</span>
+            </div>
+            <div class="comp-bar"><div class="comp-fill" style="width:85%"></div></div>
+          </div>
+          <div class="comp-item">
+            <div class="comp-top">
+              <span class="comp-nom"><i class="fas fa-magic"></i> &nbsp;Retouche Photo</span>
+              <span class="comp-pct">68%</span>
+            </div>
+            <div class="comp-bar"><div class="comp-fill" style="width:88%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       PORTFOLIO — ONGLETS
+  ======================== -->
+  <section id="portfolio">
+    <div class="section-header">
+      <div class="section-tag">— Mes Réalisations —</div>
+      <h2 class="section-titre">Mon <span class="gold">Portfolio</span></h2>
+      <div class="section-ligne"></div>
+      <p class="section-desc">
+        Découvrez mes travaux en photographie et en prises de vue
+        aériennes par drone, classés par catégorie.
+      </p>
+    </div>
+
+    <!-- Onglets de navigation -->
+    <div class="tab-nav">
+      <button class="tab-btn actif" onclick="changerTab('photos-portrait')">
+        <i class="fas fa-user"></i> PHOTOS STUDIO
+      </button>
+      <button class="tab-btn" onclick="changerTab('photos-event')">
+        <i class="fas fa-star"></i> Événements
+      </button>
+      <button class="tab-btn" onclick="changerTab('photos-archi')">
+        <i class="fas fa-building"></i> PHOTOS ARTISTIQUE
+      </button>
+      <button class="tab-btn" onclick="changerTab('videos-drone')">
+        <i class="fas fa-helicopter"></i> Drone / Vidéo
+      </button>
+    </div>
+
+    <!-- ===== TAB : PORTRAITS ===== -->
+    <div id="photos-portrait" class="tab-content actif">
+      <div class="grille-photo">
+
+        <!-- Photo 1 — LARGE -->
+        <div class="photo-item large">
+          <!--
+            REMPLACEZ src PAR VOTRE PHOTO
+            src="images/portrait-01.jpg"
+          -->
+          <img src="IMG_6152.JPG" alt=""/>
+          <div class="photo-overlay">
+            <div class="photo-info">
+              <h4></h4>
+              <span></span>
+            </div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="photo-item">
+          <img src="IMG_0740.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info">
+              <h4></h4>
+              <span></span>
+            </div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <!-- Photo 3 -->
+        <div class="photo-item">
+          <img src="_RAW7604-copie@1802981270.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info">
+              <h4></h4>
+              <span></span>
+            </div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <!-- Photo 4 -->
+        <div class="photo-item">
+          <img src="IMG_4296.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info">
+              <h4></h4>
+              <span></span>
+            </div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <!-- Photo 5 -->
+        <div class="photo-item">
+          <img src="IMG_6150.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info">
+              <h4></h4>
+              <span></span>
+            </div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <!-- Photo 6 -->
+        <div class="photo-item">
+          <img src="IMG_3446.JPG">
+          <div class="photo-overlay">
+            <div class="photo-info">
+              <h4></h4>
+              <span></span>
+            </div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+      </div>
+    </div>
+    <!-- FIN TAB PORTRAITS -->
+
+    <!-- ===== TAB : ÉVÉNEMENTS ===== -->
+    <div id="photos-event" class="tab-content">
+      <div class="grille-photo">
+
+        <div class="photo-item large">
+          <img src="LUK_0581.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4></h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="LUK_0718.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4></h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="LUK_1026.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4></h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="LUK_8909.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4></h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="LUK_9018.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4></h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="LUK_9037.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4></h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+      </div>
+    </div>
+    <!-- FIN TAB ÉVÉNEMENTS -->
+
+    <!-- ===== TAB : ARCHITECTURE ===== -->
+    <div id="photos-archi" class="tab-content">
+      <div class="grille-photo">
+
+        <div class="photo-item">
+          <img src="8X3A1288-copie.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4></h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item large">
+          <img src="AAA2385-copie.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4></h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="2025_07_28_21_51_IMG_4457-copie.jpg">
+          <div class="photo-overlay">
+            <div class="photo-info"><h4>r</h4><span></span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+
+      </div>
+    </div>
+    <!-- FIN TAB ARCHITECTURE -->
+
+    <!-- ===== TAB : NATURE ===== -->
+    <div id="photos-nature" class="tab-content">
+      <div class="grille-photo">
+
+        <div class="photo-item large">
+          <img src="https://via.placeholder.com/900x506/1A1A1A/C9A84C?text=Nature+01" alt="Paysage"/>
+          <div class="photo-overlay">
+            <div class="photo-info"><h4>Paysage Naturel</h4><span>Photographie de Nature</span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="https://via.placeholder.com/500x375/2A2A2A/C9A84C?text=Nature+02" alt="Forêt"/>
+          <div class="photo-overlay">
+            <div class="photo-info"><h4>Forêt Tropicale</h4><span>Faune & Flore</span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="https://via.placeholder.com/500x375/181818/C9A84C?text=Nature+05" alt="Faune"/>
+          <div class="photo-overlay">
+            <div class="photo-info"><h4>Faune Sauvage</h4><span>Wildlife</span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+        <div class="photo-item">
+          <img src="https://via.placeholder.com/500x375/242424/C9A84C?text=Nature+06" alt="Montagne"/>
+          <div class="photo-overlay">
+            <div class="photo-info"><h4>Montagnes</h4><span>Altitude & Paysage</span></div>
+          </div>
+          <div class="photo-icon"><i class="fas fa-expand"></i></div>
+        </div>
+
+      </div>
+    </div>
+    <!-- FIN TAB NATURE -->
+
+    <!-- ===== TAB : DRONE / VIDÉO ===== -->
+    <div id="videos-drone" class="tab-content">
+      <div class="grille-drone">
+
+        <!-- Vidéo Drone 1 -->
+            <div class="drone-item">
+    <div style="width: 100%; margin-bottom: 15px;">
+        <video width="100%" controls>
+            <source src="Bateau-1.m4v" 
+    type="video/mp4">
+            
+        </video>
+    </div>
+    
+    <div class="drone-info">
+        <h4></h4>
+        <p><i class="fas fa-map-marker-alt"></i> &nbsp;•&nbsp; <i class="fas fa-drone"></i></p>
+    </div>
+</div>
+
+        <!-- Vidéo Drone 2 -->
+            <div class="drone-item">
+    <div style="width: 100%; margin-bottom: 15px;">
+        <video width="100%" controls>
+            <source src="ryu.mp4" 
+    type="video/mp4">
+        </video>
+    </div>
+    
+    <div class="drone-info">
+        <h4></h4>
+        <p><i class="fas fa-map-marker-alt"></i> &nbsp;•&nbsp; <i class="fas fa-drone"></i></p>
+    </div>
+</div>
+
+    <!-- FIN TAB DRONE -->
+
+  </section>
+  <!-- FIN PORTFOLIO -->
+
+  <!-- ========================
+       SERVICES
+  ======================== -->
+  <section id="services">
+    <div class="section-header">
+      <div class="section-tag">— Ce que je propose —</div>
+      <h2 class="section-titre">Mes <span class="gold">Services</span></h2>
+      <div class="section-ligne"></div>
+    </div>
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icone"><i class="fas fa-portrait"></i></div>
+        <h3>Photographie</h3>
+        <p>Portraits, événements, produits et reportages avec une direction artistique soignée.</p>
+        <ul class="service-liste">
+          <li><i class="fas fa-circle"></i> Portraits corporatifs</li>
+          <li><i class="fas fa-circle"></i> Photos d'événements</li>
+          <li><i class="fas fa-circle"></i> Photographie commerciale</li>
+          <li><i class="fas fa-circle"></i> Reportage documentaire</li>
+          <li><i class="fas fa-circle"></i> Retouche professionnelle</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icone"><i class="fas fa-helicopter"></i></div>
+        <h3>Drone & Aérien</h3>
+        <p>Prises de vue aériennes époustouflantes pour mettre en valeur vos projets depuis le ciel.</p>
+        <ul class="service-liste">
+          <li><i class="fas fa-circle"></i> Vues aériennes architecturales</li>
+          <li><i class="fas fa-circle"></i> Vidéos promotionnelles</li>
+          <li><i class="fas fa-circle"></i> Inspection & cartographie</li>
+          <li><i class="fas fa-circle"></i> Couverture d'événements</li>
+          <li><i class="fas fa-circle"></i> Cinématographie aérienne</li>
+        </ul>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icone"><i class="fas fa-film"></i></div>
+        <h3>Production Vidéo</h3>
+        <p>De la captation au montage final, des vidéos professionnelles qui impactent.</p>
+        <ul class="service-liste">
+          <li><i class="fas fa-circle"></i> Contenu réseaux sociaux</li>
+          <li><i class="fas fa-circle"></i> Motion design</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========================
+       CONTACT
+  ======================== -->
+  <section id="contact">
+    <div class="section-header">
+      <div class="section-tag">— Travaillons ensemble —</div>
+      <h2 class="section-titre">Me <span class="gold">Contacter</span></h2>
+      <div class="section-ligne"></div>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+    
+        </p>
+        <div class="contact-items">
+          <div class="c-item">
+            <div class="c-icone"><i class="fas fa-phone"></i></div>
+            <div class="c-texte">
+              <div class="label">Téléphone</div>
+              <!-- REMPLACEZ PAR VOTRE NUMÉRO -->
+              <div class="valeur">+243 848 431 145</div>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icone"><i class="fas fa-envelope"></i></div>
+            <div class="c-texte">
+              <div class="label">Email</div>
+              <!-- REMPLACEZ PAR VOTRE EMAIL -->
+              <div class="valeur">mawesi.makengo@email.com</div>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icone"><i class="fas fa-map-marker-alt"></i></div>
+            <div class="c-texte">
+              <div class="label">Localisation</div>
+              <!-- REMPLACEZ PAR VOTRE VILLE -->
+              <div class="valeur">Kinshasa, République Démocratique du Congo</div>
+            </div>
+          </div>
+          <div class="c-item">
+            <div class="c-icone"><i class="fas fa-clock"></i></div>
+            <div class="c-texte">
+              <div class="label">Disponibilité</div>
+              <div class="valeur">Lun — Sam : 8h00 — 18h00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <form onsubmit="envoyerMessage(event)">
+          <div class="form-row">
+            <div class="form-groupe">
+              <label>Prénom</label>
+              <input type="text" placeholder="Votre prénom" required/>
+            </div>
+            <div class="form-groupe">
+              <label>Nom</label>
+              <input type="text" placeholder="Votre nom" required/>
+            </div>
+          </div>
+          <div class="form-groupe">
+            <label>Email</label>
+            <input type="email" placeholder="votre@email.com" required/>
+          </div>
+          <div class="form-groupe">
+            <label>Message</label>
+            <textarea placeholder="Décrivez votre projet, date prévue, lieu..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fas fa-paper-plane"></i>
+            Envoyer le Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================
+       FOOTER
+  ======================== -->
+  <footer>
+    <div class="footer-top">
+      <a href="#accueil" class="footer-logo">Mawesi<span> Makengo Eliezer</span></a>
+      <div class="footer-social">
+        <!-- REMPLACEZ # PAR VOS LIENS RÉSEAUX SOCIAUX -->
+        <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <p class="footer-copy">
+        © 2025 <span>Mawesi Makengo Eliezer</span>. Tous droits réservés.
+      </p>
+      <ul class="footer-nav">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- ========================
+       JAVASCRIPT
+  ======================== -->
+  <script>
+    /* ---- Burger Menu ---- */
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+    }
+
+    /* ---- Fermer le menu au clic d'un lien ---- */
+    document.querySelectorAll('.nav-links a').forEach(lien => {
+      lien.addEventListener('click', () => {
+        document.getElementById('navLinks').classList.remove('open');
+      });
+    });
+
+    /* ---- Changement d'onglet Portfolio ---- */
+    function changerTab(idTab) {
+      // Masquer tous les contenus
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('actif'));
+      // Désactiver tous les boutons
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('actif'));
+      // Afficher le contenu cible
+      document.getElementById(idTab).classList.add('actif');
+      // Activer le bouton cliqué
+      event.currentTarget.classList.add('actif');
+    }
+
+    /* ---- Navbar scroll ---- */
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        nav.style.padding = '12px 60px';
+        nav.style.boxShadow = '0 5px 30px rgba(0,0,0,0.5)';
+      } else {
+        nav.style.padding = '18px 60px';
+        nav.style.boxShadow = 'none';
+      }
+    });
+
+    /* ---- Formulaire de contact ---- */
+    function envoyerMessage(e) {
+      e.preventDefault();
+      const btn = e.target.querySelector('.btn-submit');
+      btn.innerHTML = '<i class="fas fa-check"></i> &nbsp;Message envoyé !';
+      btn.style.background = 'linear-gradient(135deg, #4CAF50, #66BB6A)';
+      setTimeout(() => {
+        btn.innerHTML = '<i class="fas fa-paper-plane"></i> Envoyer le Message';
+        btn.style.background = '';
+        e.target.reset();
+      }, 3000);
+    }
+  </script>
+
+</body>
+</html>
